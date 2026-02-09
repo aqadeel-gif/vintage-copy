@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Vintage Spaces Replica</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --vintage-bg: #F4F1EE;   /* Warm Paper White */
+            --text-main: #2C2C2C;   /* Charcoal */
+            --accent-tan: #B19F86;  /* Muted Gold */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--vintage-bg);
+            color: var(--text-main);
+            font-family: 'Montserrat', sans-serif;
+            overflow-x: hidden;
+            cursor: none; /* For the custom cursor effect */
+        }
+
+        /* --- CUSTOM CURSOR --- */
+        .cursor-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--text-main);
+            position: fixed;
+            border-radius: 50%;
+            z-index: 1000;
+            pointer-events: none;
+            transform: translate(-50%, -50%);
+        }
+        .cursor-outline {
+            width: 35px;
+            height: 35px;
+            border: 1px solid var(--accent-tan);
+            position: fixed;
+            border-radius: 50%;
+            z-index: 999;
+            pointer-events: none;
+            transform: translate(-50%, -50%);
+            transition: transform 0.1s ease-out;
+        }
+
+        /* --- NAVIGATION --- */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 40px 8%;
+            position: absolute;
+            width: 100%;
+            z-index: 100;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            font-size: 1.2rem;
+            letter-spacing: 4px;
+        }
+
+        .nav-links { display: flex; list-style: none; }
+        .nav-links li { margin-left: 35px; }
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-main);
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+        }
+
+        /* --- HERO SECTION (The Layered Secret) --- */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 10%;
+            position: relative;
+        }
+
+        .image-stack {
+            position: relative;
+            width: 50%;
+            height: 70vh;
+        }
+
+        /* This creates the offset rectangle behind the image */
+        .image-stack::before {
+            content: "";
+            position: absolute;
+            top: 40px;
+            left: 40px;
+            width: 100%;
+            height: 100%;
+            background-color: var(--accent-tan);
+            z-index: -1;
+        }
+
+        .image-stack img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .hero-text {
+            position: absolute;
+            left: 48%; /* Creates the exact Canva overlap */
+            z-index: 10;
+        }
+
+        .hero-text span {
+            font-size: 0.8rem;
+            letter-spacing: 5px;
+            color: var(--accent-tan);
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .hero-text h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 6rem;
+            line-height: 0.85;
+            font-style: italic;
+            font-weight: 400;
+        }
+
+        /* --- CONTENT BLOCKS --- */
+        .reveal-section {
+            padding: 100px 10%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 100px;
+            align-items: center;
+            opacity: 0;
+            transform: translateY(40px);
+            transition: 1.5s ease;
+        }
+
+        .reveal-section.active {
